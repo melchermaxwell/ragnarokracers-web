@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ragnarok Racers</title>
+    <title>R Sport Racing</title>
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link
       href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap"
@@ -67,6 +67,7 @@
         align-items: center;
         justify-content: space-between;
         height: 64px;
+        position: relative;
       }
 
       .nav-brand {
@@ -535,6 +536,11 @@
         color: #000;
       }
 
+      .race-badge-second {
+        background: linear-gradient(135deg, #e8e8e8, #8a8a8a);
+        color: #000;
+      }
+
       .race-badge-upcoming {
         background: var(--red);
         color: var(--white);
@@ -694,6 +700,101 @@
         letter-spacing: 1px;
       }
 
+      /* ── SCROLL CAR (drives along nav between brand and menu) ── */
+      .scroll-car {
+        position: absolute;
+        bottom: 8px;
+        left: 100px;
+        width: 130px;
+        height: auto;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        will-change: left;
+      }
+
+      .scroll-car.is-ready {
+        opacity: 1;
+      }
+
+      .scroll-car-svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+      }
+
+      .scroll-car-wheel-front,
+      .scroll-car-wheel-rear {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      .scroll-car-dust {
+        position: absolute;
+        left: -22px;
+        bottom: 4px;
+        width: 50px;
+        height: 28px;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+
+      .scroll-car.is-moving .scroll-car-dust {
+        opacity: 1;
+      }
+
+      .scroll-car-dust span {
+        position: absolute;
+        bottom: 0;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: rgba(196, 175, 140, 0.55);
+        filter: blur(1.6px);
+        animation: scroll-car-dust-rise 1.2s ease-out infinite;
+      }
+
+      .scroll-car-dust span:nth-child(1) {
+        left: 22px;
+        animation-delay: 0s;
+      }
+
+      .scroll-car-dust span:nth-child(2) {
+        left: 12px;
+        bottom: 2px;
+        width: 7px;
+        height: 7px;
+        animation-delay: 0.35s;
+      }
+
+      .scroll-car-dust span:nth-child(3) {
+        left: 30px;
+        bottom: -2px;
+        width: 11px;
+        height: 11px;
+        animation-delay: 0.7s;
+      }
+
+      @keyframes scroll-car-dust-rise {
+        0% {
+          opacity: 0.7;
+          transform: translate(0, 0) scale(0.5);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(-20px, -18px) scale(1.7);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .scroll-car {
+          display: none;
+        }
+      }
+
       /* ── MOBILE ── */
       @media (max-width: 1024px) {
         .car-layout {
@@ -711,6 +812,10 @@
       }
 
       @media (max-width: 768px) {
+        .scroll-car {
+          display: none;
+        }
+
         .menu-toggle {
           display: block;
         }
@@ -815,7 +920,167 @@
     <!-- NAV -->
     <header>
       <nav>
-        <a href="#home" class="nav-brand">Ragnarok</a>
+        <a href="#home" class="nav-brand">R Sport Racing</a>
+
+        <!-- SCROLL CAR (1993 Volvo 940 rally, side profile, drives along nav bar) -->
+        <div class="scroll-car" id="scroll-car" aria-hidden="true">
+          <div class="scroll-car-dust">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <svg
+            class="scroll-car-svg"
+            viewBox="0 0 320 110"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <!-- Body base (white) with wheel arch cutouts -->
+            <path
+              d="M 12 88 L 10 70 L 16 60 L 88 56 L 88 48 L 116 22 L 216 22 L 232 48 L 232 54 L 304 58 L 312 70 L 310 88 L 271 88 A 16 16 0 0 0 239 88 L 96 88 A 16 16 0 0 0 64 88 Z"
+              fill="#f4f4f4"
+              stroke="#0a0a0a"
+              stroke-width="0.6"
+              stroke-linejoin="round"
+            />
+
+            <!-- Red roof / greenhouse frame -->
+            <path
+              d="M 88 48 L 116 22 L 216 22 L 232 48 Z"
+              fill="#dc2222"
+              stroke="#7a0a0a"
+              stroke-width="0.4"
+            />
+
+            <!-- Red rear quarter panel -->
+            <path
+              d="M 12 70 L 16 60 L 88 56 L 88 78 L 14 78 Z"
+              fill="#dc2222"
+            />
+
+            <!-- Red hood cowl strip -->
+            <path
+              d="M 232 48 L 232 54 L 268 51 L 232 49 Z"
+              fill="#dc2222"
+            />
+
+            <!-- Glass: windshield + side glass + rear window -->
+            <path
+              d="M 95 47 L 121 27 L 213 27 L 224 47 Z"
+              fill="#1c2530"
+              stroke="#0a0a0a"
+              stroke-width="0.4"
+            />
+
+            <!-- B-pillar -->
+            <rect x="159" y="27" width="3.5" height="20" fill="#dc2222" />
+
+            <!-- Black side rub strip -->
+            <rect x="14" y="78" width="294" height="2" fill="#0a0a0a" />
+
+            <!-- Door cuts -->
+            <line x1="100" y1="48" x2="100" y2="86" stroke="#0a0a0a" stroke-width="0.5" opacity="0.7" />
+            <line x1="160" y1="48" x2="160" y2="86" stroke="#0a0a0a" stroke-width="0.5" opacity="0.7" />
+            <line x1="220" y1="48" x2="220" y2="86" stroke="#0a0a0a" stroke-width="0.5" opacity="0.7" />
+
+            <!-- Door handles -->
+            <rect x="118" y="60" width="14" height="2.4" rx="0.8" fill="#0a0a0a" />
+            <rect x="178" y="60" width="14" height="2.4" rx="0.8" fill="#0a0a0a" />
+
+            <!-- Side mirror -->
+            <path d="M 224 47 L 235 42 L 236 50 L 224 50 Z" fill="#0a0a0a" />
+
+            <!-- Quad square headlights (Volvo 940 signature) -->
+            <rect x="296" y="62" width="14" height="6.5" rx="0.6" fill="#fbf3c8" stroke="#5a3a00" stroke-width="0.5" />
+            <line x1="303" y1="62" x2="303" y2="68.5" stroke="#5a3a00" stroke-width="0.5" />
+
+            <!-- Front grille -->
+            <rect x="296" y="69" width="14" height="3.5" fill="#0a0a0a" />
+
+            <!-- Front bumper -->
+            <rect x="298" y="80" width="14" height="6" fill="#0a0a0a" />
+
+            <!-- Tail light -->
+            <rect x="11" y="62" width="6" height="9" rx="0.5" fill="#cc1818" stroke="#440000" stroke-width="0.4" />
+
+            <!-- Rear bumper -->
+            <rect x="10" y="80" width="6" height="6" fill="#0a0a0a" />
+
+            <!-- Sponsor decal on rear quarter -->
+            <rect x="22" y="65" width="58" height="9" fill="#f5f5f5" rx="0.5" />
+            <text
+              x="51"
+              y="71.5"
+              font-family="'Arial Black', Arial, sans-serif"
+              font-size="6"
+              font-weight="900"
+              fill="#0a0a0a"
+              text-anchor="middle"
+              letter-spacing="0.4"
+            >JARDEVALL</text>
+
+            <!-- Door number badge -->
+            <circle cx="115" cy="65" r="9" fill="#f5f5f5" stroke="#dc2222" stroke-width="1.4" />
+            <text
+              x="115"
+              y="69"
+              font-family="'Arial Black', Arial, sans-serif"
+              font-size="11"
+              font-weight="900"
+              fill="#0a0a0a"
+              text-anchor="middle"
+            >9</text>
+
+            <!-- Front-door sponsor decal -->
+            <rect x="172" y="68" width="40" height="6" fill="#f5f5f5" rx="0.5" />
+            <text
+              x="192"
+              y="72.7"
+              font-family="'Arial Black', Arial, sans-serif"
+              font-size="4.4"
+              font-weight="900"
+              fill="#dc2222"
+              text-anchor="middle"
+              letter-spacing="0.3"
+            >R SPORT RACING</text>
+
+            <!-- Mud flaps -->
+            <rect x="22" y="82" width="20" height="10" rx="1.2" fill="#0a0a0a" />
+            <rect x="278" y="82" width="20" height="10" rx="1.2" fill="#0a0a0a" />
+
+            <!-- Wheel arch outlines -->
+            <path d="M 60 88 A 18 18 0 0 1 100 88" fill="none" stroke="#0a0a0a" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M 235 88 A 18 18 0 0 1 275 88" fill="none" stroke="#0a0a0a" stroke-width="1.6" stroke-linecap="round" />
+
+            <!-- Front wheel (5-hole pentagon alloy) -->
+            <g class="scroll-car-wheel-front">
+              <circle cx="255" cy="88" r="15.5" fill="#0a0a0a" />
+              <circle cx="255" cy="88" r="12.5" fill="#6a6a6a" />
+              <circle cx="255" cy="88" r="11" fill="#4a4a4a" />
+              <circle cx="255" cy="78" r="2.4" fill="#0a0a0a" />
+              <circle cx="264.5" cy="84.9" r="2.4" fill="#0a0a0a" />
+              <circle cx="260.9" cy="96.1" r="2.4" fill="#0a0a0a" />
+              <circle cx="249.1" cy="96.1" r="2.4" fill="#0a0a0a" />
+              <circle cx="245.5" cy="84.9" r="2.4" fill="#0a0a0a" />
+              <circle cx="255" cy="88" r="2.6" fill="#0a0a0a" />
+              <circle cx="255" cy="88" r="1.2" fill="#9a9a9a" />
+            </g>
+
+            <!-- Rear wheel (5-hole pentagon alloy) -->
+            <g class="scroll-car-wheel-rear">
+              <circle cx="80" cy="88" r="15.5" fill="#0a0a0a" />
+              <circle cx="80" cy="88" r="12.5" fill="#6a6a6a" />
+              <circle cx="80" cy="88" r="11" fill="#4a4a4a" />
+              <circle cx="80" cy="78" r="2.4" fill="#0a0a0a" />
+              <circle cx="89.5" cy="84.9" r="2.4" fill="#0a0a0a" />
+              <circle cx="85.9" cy="96.1" r="2.4" fill="#0a0a0a" />
+              <circle cx="74.1" cy="96.1" r="2.4" fill="#0a0a0a" />
+              <circle cx="70.5" cy="84.9" r="2.4" fill="#0a0a0a" />
+              <circle cx="80" cy="88" r="2.6" fill="#0a0a0a" />
+              <circle cx="80" cy="88" r="1.2" fill="#9a9a9a" />
+            </g>
+          </svg>
+        </div>
+
         <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">&#9776;</button>
         <ul class="nav-links" id="nav-list">
           <li><a href="#car" onclick="closeMenu()">The Car</a></li>
@@ -834,7 +1099,7 @@
       </div>
       <div class="hero-content">
         <div class="hero-eyebrow">ARA Open 2WD</div>
-        <h1>Ragnarok <span>Racers</span></h1>
+        <h1>R Sport <span>Racing</span></h1>
         <p class="hero-subtitle">
           Pushing a 1993 Volvo 940 to its limits across the toughest gravel stages in the American Rally Association.
         </p>
@@ -1070,7 +1335,7 @@
             <div class="race-card-details">
               <h3>
                 Olympus Rally
-                <span class="race-badge race-badge-upcoming">Upcoming</span>
+                <span class="race-badge race-badge-second">2nd Place</span>
               </h3>
               <div class="race-card-location">Shelton, Washington</div>
               <p class="race-card-desc">
@@ -1094,7 +1359,7 @@
         <div class="section-label">Partners</div>
         <h2 class="section-title">Sponsors</h2>
         <div class="sponsors-cta">
-          <p>Interested in partnering with Ragnarok Racers? We'd love to hear from you.</p>
+          <p>Interested in partnering with R Sport Racing? We'd love to hear from you.</p>
           <a href="#" id="sponsor-reveal-btn" onclick="revealSponsorEmail(event)">Become a Sponsor</a>
           <div class="sponsor-email-reveal" id="sponsor-email">
             <span>Ragnarokracers@gmail.com</span>
@@ -1119,7 +1384,7 @@
 
     <!-- FOOTER -->
     <footer>
-      <p>&copy; 2026 Ragnarok Racers. All rights reserved.</p>
+      <p>&copy; 2026 R Sport Racing. All rights reserved.</p>
     </footer>
 
     <script>
@@ -1167,6 +1432,75 @@
             ? "rgba(0, 0, 0, 0.95)"
             : "rgba(0, 0, 0, 0.85)";
       });
+
+      // ── Scroll-driven rally car (drives along nav between brand and menu) ──
+      (function () {
+        var car = document.getElementById("scroll-car");
+        if (!car) return;
+        var frontWheel = car.querySelector(".scroll-car-wheel-front");
+        var rearWheel = car.querySelector(".scroll-car-wheel-rear");
+        var nav = document.querySelector("nav");
+        var brand = document.querySelector(".nav-brand");
+        var links = document.querySelector(".nav-links");
+        var TRACK_PAD = 18;     // gap between brand/menu and car ends
+        var DEG_PER_PX = 2.5;   // wheel spin rate per pixel of scroll
+        var STOP_DELAY_MS = 160;
+
+        var lastScrollY = window.scrollY || 0;
+        var rotation = 0;
+        var rafScheduled = false;
+        var stopTimer = null;
+
+        function update() {
+          var scrollY = window.scrollY || window.pageYOffset || 0;
+          var scrollMax =
+            (document.documentElement.scrollHeight ||
+              document.body.scrollHeight) - window.innerHeight;
+          var pct = scrollMax > 0 ? Math.min(1, Math.max(0, scrollY / scrollMax)) : 0;
+
+          if (nav && brand && links) {
+            var navRect = nav.getBoundingClientRect();
+            var brandRight = brand.getBoundingClientRect().right - navRect.left;
+            var linksLeft = links.getBoundingClientRect().left - navRect.left;
+            var carWidth = car.offsetWidth;
+            var trackStart = brandRight + TRACK_PAD;
+            var trackEnd = linksLeft - carWidth - TRACK_PAD;
+            if (trackEnd > trackStart) {
+              var pos = trackStart + pct * (trackEnd - trackStart);
+              car.style.left = pos + "px";
+              car.classList.add("is-ready");
+            }
+          }
+
+          var delta = scrollY - lastScrollY;
+          if (delta !== 0) {
+            rotation += delta * DEG_PER_PX;
+            var t = "rotate(" + rotation + "deg)";
+            if (frontWheel) frontWheel.style.transform = t;
+            if (rearWheel) rearWheel.style.transform = t;
+
+            car.classList.add("is-moving");
+            if (stopTimer) clearTimeout(stopTimer);
+            stopTimer = setTimeout(function () {
+              car.classList.remove("is-moving");
+            }, STOP_DELAY_MS);
+          }
+
+          lastScrollY = scrollY;
+          rafScheduled = false;
+        }
+
+        function onScroll() {
+          if (!rafScheduled) {
+            rafScheduled = true;
+            requestAnimationFrame(update);
+          }
+        }
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll, { passive: true });
+        update();
+      })();
     </script>
   </body>
 </html>
